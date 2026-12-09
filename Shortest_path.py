@@ -38,4 +38,59 @@ def dijkstra(adj_list,source,destination):
                 previous[neighbour] = current_node
 
                 heapq.heappush(pq, (distance, neighbour))
-        if distances[destination]
+    if distances[destination]==float('inf'):
+        return None, None
+    path=[]
+    current=destination
+
+    while current != source:
+        path.append(current)
+        current = previous[current]
+
+    path.append(source)
+    path.reverse()
+
+    return distances[destination],path
+
+
+print("\n===== COLLEGE CAMPUS NAVIGATION SYSTEM =====")
+
+print("\nAvailable Locations:")
+for location in adj_list:
+    print("-", location)
+
+
+location_dict = {
+    location.strip().casefold(): location
+    for location in adj_list
+}
+
+source_input = input("\nEnter Source Location: ").strip()
+destination_input = input("Enter Destination Location: ").strip()
+
+source = location_dict.get(source_input.casefold())
+destination = location_dict.get(destination_input.casefold())
+
+
+if source is None:
+    print("\nInvalid Source Location!")
+
+elif destination is None:
+    print("\nInvalid Destination Location!")
+
+else:
+    distance, path = dijkstra(adj_list, source, destination)
+
+    if path is None:
+        print("\nNo Path Available!")
+
+    else:
+        print("\n ----Shortest Path Result----")
+
+        print("\nSource:", source)
+        print("Destination:", destination)
+
+        print("\nShortest Distance:", distance, "meters")
+
+        print("\nShortest Path:")
+        print(" -> ".join(path))
